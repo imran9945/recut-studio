@@ -99,10 +99,11 @@ function readStamped(lines: string[]): Cue[] | null {
 const clean = (line: string) =>
   line
     .replace(/<[^>]*>/g, "")
-    .replace(/&amp;/g, "&")
     .replace(/&lt;/g, "<")
     .replace(/&gt;/g, ">")
     .replace(/&nbsp;/g, " ")
+    // Last, so that "&amp;lt;" becomes the "&lt;" that was written, not "<".
+    .replace(/&amp;/g, "&")
     // Sound descriptions such as [Music] are not something anyone said.
     .replace(/\[[^\]]*\]|♪/g, "")
     .replace(/^\s*(?:>>|-)\s*/, "")

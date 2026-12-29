@@ -23,6 +23,11 @@ describe("formats", () => {
     expect(read(vtt)).toEqual([[1_000, 3_000, "Tom & Ann went."]]);
   });
 
+  it("decodes each symbol once", () => {
+    const vtt = "WEBVTT\n\n00:01.000 --> 00:03.000\nType &amp;lt; to get &lt;.\n";
+    expect(read(vtt).map((s) => s[2])).toEqual(["Type &lt; to get <."]);
+  });
+
   it("removes the repeats in scrolling captions", () => {
     const vtt = [
       "WEBVTT",
