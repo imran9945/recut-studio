@@ -1,0 +1,428 @@
+/* A paper edit: the typed transcript on a pink desk, marked with a highlighter, the way film editors cut talk. */
+:root {
+  --desk: #f3bfcd;
+  --ink: #331019;
+  --soft: #7a4453;
+  --paper: #fff;
+  --mark: #ffe14d;
+  --faint: #fff3b0;
+  --rule: #e6cdd4;
+  --ai: #1d4fd8;
+  --wrong: #b3001e;
+  font:
+    1.0625rem/1.5 "Familjen Grotesk Variable",
+    system-ui,
+    sans-serif;
+  color: var(--ink);
+  background: var(--desk);
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0 auto;
+  max-width: 1200px;
+  padding: 32px 24px 64px;
+}
+a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+:focus-visible {
+  outline: 3px solid var(--ai);
+  outline-offset: 2px;
+}
+h1 {
+  font-size: clamp(1.75rem, 4.5vw, 2.75rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  margin: 0 0 6px;
+}
+h2,
+h3 {
+  margin: 0;
+  line-height: 1.2;
+}
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+button {
+  min-height: 42px;
+  padding: 8px 16px;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  background: var(--ink);
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+button.plain {
+  background: none;
+  color: var(--ink);
+}
+button.plain:hover:not(:disabled) {
+  background: var(--faint);
+}
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+textarea,
+input:not([type="file"]) {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1.5px solid var(--soft);
+  border-radius: 4px;
+  background: var(--paper);
+}
+.error {
+  color: var(--wrong);
+  font-weight: 700;
+}
+.small,
+small {
+  font-size: 0.9375rem;
+}
+.hidden {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.start {
+  max-width: 760px;
+  margin: 6vh auto 0;
+}
+.start h1 {
+  font-size: clamp(2.5rem, 8.5vw, 5rem);
+  margin-bottom: 22px;
+}
+.start h1 span {
+  display: table;
+  background: var(--mark);
+  padding: 0.04em 0.14em 0.08em;
+  margin-left: -0.14em;
+}
+.start > p {
+  font-size: 1.1875rem;
+  max-width: 60ch;
+}
+.start form {
+  margin-top: 36px;
+}
+.start form label {
+  display: grid;
+  gap: 6px;
+}
+.start textarea {
+  font-family: "Courier Prime", Courier, monospace;
+}
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  align-items: center;
+  margin-top: 14px;
+}
+.start .small {
+  font-size: 1rem;
+  margin-top: 36px;
+}
+.file {
+  position: relative;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.file input,
+.media input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  width: 100%;
+  cursor: pointer;
+}
+.file:focus-within,
+.media:focus-within {
+  outline: 3px solid var(--ai);
+  outline-offset: 2px;
+}
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: start;
+  gap: 12px 32px;
+}
+header p {
+  margin: 0;
+}
+.tape {
+  position: relative;
+  height: 48px;
+  margin: 20px 0 28px;
+  background:
+    repeating-linear-gradient(90deg, #0000 0 14px, var(--desk) 14px 15px) 0 50% / 100% 100%,
+    var(--ink);
+  border-radius: 3px;
+}
+.tape button {
+  position: absolute;
+  top: 6px;
+  bottom: 6px;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 2px;
+  background: var(--faint);
+  color: var(--ink);
+}
+.tape button[aria-pressed="true"] {
+  background: var(--mark);
+  top: -5px;
+  bottom: -5px;
+  box-shadow: 0 0 0 2px var(--ink);
+}
+main:not(.start) {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 36px;
+  align-items: start;
+}
+.script {
+  background: var(--paper);
+  padding: 28px 32px 44px 20px;
+  font:
+    1.0625rem/1.55 "Courier Prime",
+    Courier,
+    monospace;
+}
+.script p {
+  display: grid;
+  grid-template-columns: 3.4rem minmax(0, 1fr);
+  gap: 10px;
+  margin: 0;
+}
+.script .hint {
+  display: block;
+  font:
+    1rem/1.4 "Familjen Grotesk Variable",
+    sans-serif;
+  color: var(--soft);
+  margin: 0 0 18px 4.1rem;
+}
+.time {
+  color: var(--soft);
+  text-align: right;
+  padding-top: 3px;
+}
+.script button {
+  position: relative;
+  all: unset;
+  position: relative;
+  cursor: pointer;
+  padding: 3px 0;
+}
+.script button:focus-visible {
+  outline: 3px solid var(--ai);
+}
+.script button:hover span {
+  text-decoration: underline dotted;
+  text-underline-offset: 4px;
+}
+.script [data-clip] button > span {
+  background: var(--faint);
+  box-decoration-break: clone;
+  padding: 2px 0;
+}
+.script [data-clip="chosen"] button > span {
+  background: var(--mark);
+}
+.number {
+  display: inline-block;
+  min-width: 1.6em;
+  text-align: center;
+  background: var(--ink);
+  color: #fff;
+  margin-right: 8px;
+  padding: 2px 4px 0;
+}
+
+aside {
+  position: sticky;
+  top: 16px;
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+  padding: 0 4px 4px;
+}
+aside h2 {
+  font-size: 1.75rem;
+  letter-spacing: -0.02em;
+}
+aside h2 span {
+  display: block;
+  font-size: 1.0625rem;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+aside h3 {
+  font-size: 1.1875rem;
+  margin-bottom: 8px;
+}
+aside section {
+  margin-top: 26px;
+  border-top: 1.5px solid var(--ink);
+  padding-top: 12px;
+}
+aside section > p {
+  margin: 0 0 12px;
+}
+video {
+  width: 100%;
+  max-height: 260px;
+  background: var(--ink);
+  margin-bottom: 16px;
+}
+.reasons {
+  margin: 10px 0 14px;
+  padding-left: 1.2em;
+}
+.edges,
+.actions,
+.edge {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.edges {
+  gap: 10px 24px;
+}
+.edge button {
+  padding-inline: 12px;
+}
+.hooks {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.hooks li + li {
+  border-top: 1px solid #d99aac;
+  padding-top: 10px;
+  margin-top: 10px;
+}
+.hooks p {
+  margin: 0;
+  font:
+    700 1.125rem/1.35 "Courier Prime",
+    monospace;
+}
+.hooks div,
+.post > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 16px;
+  margin-top: 6px;
+}
+.hooks div button,
+.post div button {
+  min-height: 34px;
+  padding: 3px 14px;
+  margin-left: auto;
+}
+.by::before {
+  content: "";
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin-right: 7px;
+  background: var(--mark);
+  border: 1.5px solid var(--ink);
+}
+.by[data-by="ai"] {
+  color: #1540b8;
+  font-weight: 700;
+}
+.by[data-by="ai"]::before {
+  background: var(--ai);
+  border-color: var(--ai);
+}
+.by[data-by="you"]::before {
+  background: var(--paper);
+}
+.invented {
+  background: var(--paper);
+  border-left: 6px solid var(--wrong);
+  padding: 8px 12px;
+  margin: 8px 0 0 !important;
+  font: inherit !important;
+}
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.tabs button {
+  background: none;
+  color: var(--ink);
+  min-height: 38px;
+  padding: 5px 14px;
+}
+.tabs button[aria-pressed="true"] {
+  background: var(--ink);
+  color: #fff;
+}
+.post textarea {
+  resize: vertical;
+}
+.post .small {
+  margin: 8px 0 0;
+}
+.ai label {
+  display: grid;
+  gap: 4px;
+  margin-bottom: 12px;
+}
+.media {
+  position: relative;
+  display: block;
+  margin-top: 26px;
+  border-top: 1.5px solid var(--ink);
+  padding-top: 12px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.media small {
+  display: block;
+}
+
+@media (max-width: 860px) {
+  body {
+    padding: 20px 14px 40px;
+  }
+  main:not(.start) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  aside {
+    position: static;
+    max-height: none;
+    order: -1;
+  }
+  .script {
+    padding: 20px 14px 28px 4px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tape button {
+    transition:
+      top 0.12s,
+      bottom 0.12s;
+  }
+}
